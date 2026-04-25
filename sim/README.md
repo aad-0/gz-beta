@@ -23,12 +23,34 @@ This directory provides an Ubuntu 22.04 Docker setup for Betaflight SITL + Gazeb
    docker compose up --build
    ```
 
+## GUI mode on Linux (X11)
+
+When using `SIM_MODE=gui`, allow local root (container user) to access your X server:
+
+```bash
+xhost +local:
+```
+
+Then run:
+
+```bash
+SIM_MODE=gui docker compose up --build
+```
+
+Optional cleanup after stopping the container:
+
+```bash
+xhost -local:
+```
+
 ## Runtime options (via `.env` or command line)
 
 - `SIM_MODE=headless|gui`
 - `ENABLE_WEBSOCKIFY=0|1`
 - `ENABLE_RC_SENDER=0|1`
 - `AUTO_BUILD_SITL=0|1`
+- `FORCE_CLEAN_SITL=0|1`
+- `AUTO_BUILD_GZ_PLUGIN=0|1`
 
 Examples:
 
@@ -42,6 +64,7 @@ SIM_MODE=gui ENABLE_WEBSOCKIFY=1 docker compose up --build
 
 ## Notes
 
-- Default SITL ELF path is `/workspace/obj/main/betaflight_SITL.elf` (mapped from repository root).
-- If ELF does not exist, set `AUTO_BUILD_SITL=1`.
+- Default SITL ELF path is `/workspace/firmware/betaflight/obj/main/betaflight_SITL.elf`.
+- Default behavior builds SITL inside container (`AUTO_BUILD_SITL=1`) to avoid host/container glibc mismatch.
+- Default behavior also builds `libBetaflightPlugin.so` inside container (`AUTO_BUILD_GZ_PLUGIN=1`) so Gazebo can load `BetaflightPlugin`.
 - For configurator, connect to `ws://127.0.0.1:6761` when websockify is enabled.

@@ -9,19 +9,21 @@ services:
     working_dir: /workspace
     environment:
       SIM_ROOT: ${SIM_ROOT:-/workspace/sim}
-      BF_ROOT: ${BF_ROOT:-/workspace}
+      BF_ROOT: ${BF_ROOT:-/workspace/firmware/betaflight}
       AEROLOOP_HOME: ${AEROLOOP_HOME:-/workspace/sim/aeroloop_gazebo}
-      BF_ELF: ${BF_ELF:-/workspace/obj/main/betaflight_SITL.elf}
+      BF_ELF: ${BF_ELF:-/workspace/firmware/betaflight/obj/main/betaflight_SITL.elf}
       WORLD_FILE: ${WORLD_FILE:-betaloop_iris_betaflight_demo_harmonic.sdf}
       SIM_MODE: ${SIM_MODE:-headless}
       ENABLE_WEBSOCKIFY: ${ENABLE_WEBSOCKIFY:-1}
       ENABLE_RC_SENDER: ${ENABLE_RC_SENDER:-0}
-      AUTO_BUILD_SITL: ${AUTO_BUILD_SITL:-0}
-      DISPLAY: ${DISPLAY:-:0}
-      XDG_RUNTIME_DIR: ${XDG_RUNTIME_DIR:-/tmp/runtime-root}
+      AUTO_BUILD_SITL: ${AUTO_BUILD_SITL:-1}
+      FORCE_CLEAN_SITL: ${FORCE_CLEAN_SITL:-0}
+      AUTO_BUILD_GZ_PLUGIN: ${AUTO_BUILD_GZ_PLUGIN:-1}
+      DISPLAY: ${DISPLAY}
       QT_X11_NO_MITSHM: "1"
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-all}
     volumes:
       - ..:/workspace
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
-      - ${XDG_RUNTIME_DIR:-/tmp/runtime-root}:${XDG_RUNTIME_DIR:-/tmp/runtime-root}:rw
+    gpus: all
     command: ["/bin/bash", "/workspace/sim/scripts/entrypoint.sh"]
