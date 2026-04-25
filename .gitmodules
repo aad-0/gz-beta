@@ -1,0 +1,7 @@
+[submodule "sim/aeroloop_gazebo"]
+	path = sim/aeroloop_gazebo
+	url = https://github.com/betaflight/aeroloop_gazebo.git
+	branch = gz
+[submodule "firmware/betaflight"]
+	path = firmware/betaflight
+	url = git@github.com:betaflight/betaflight.git
