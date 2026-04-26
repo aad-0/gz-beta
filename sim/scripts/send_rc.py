@@ -9,6 +9,7 @@ HOST = "127.0.0.1"
 PORT = 9004
 RATE_HZ = 50
 MID = 1500
+LOW = 1000
 CHANNEL_COUNT = 16
 
 RC_SPI_ROLL = 0
@@ -38,7 +39,7 @@ def main():
 
     channels = [MID] * CHANNEL_COUNT
     print("[send_rc] Initial neutral phase (all channels = 1500)")
-    send_for(sock, channels, seconds=5.0, dt=dt)
+    send_for(sock, channels, seconds=1.0, dt=dt)
 
     channels[RC_SPI_THROTTLE] = 1000  # throttle low
     channels[RC_SPI_AUX1] = 2000  # arm switch high
@@ -46,12 +47,12 @@ def main():
     print("[send_rc] Arming with AUX1 high (throttle low)")
     send_for(sock, channels, seconds=5.0, dt=dt)
 
-    channels[RC_SPI_THROTTLE] = 1500  # idle throttle
-    print("[send_rc] Armed. Holding idle throttle (1500) for 5 seconds")
-    send_for(sock, channels, seconds=5.0, dt=dt)
+    #channels[RC_SPI_THROTTLE] = 1500  # idle throttle
+    #print("[send_rc] Armed. Holding idle throttle (1500) for 5 seconds")
+    #send_for(sock, channels, seconds=5.0, dt=dt)
 
     print("[send_rc] Gradually increasing throttle")
-    for throttle in range(1525, 1801, 25):
+    for throttle in range(1000, 2000, 100):
         channels[RC_SPI_THROTTLE] = throttle
         print(f"[send_rc] Throttle -> {throttle}")
         send_for(sock, channels, seconds=1.0, dt=dt)

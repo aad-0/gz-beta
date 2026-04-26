@@ -26,4 +26,6 @@ services:
       - ..:/workspace
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
     gpus: all
+    stdin_open: true
+    tty: true
     command: ["/bin/bash", "/workspace/sim/scripts/entrypoint.sh"]
